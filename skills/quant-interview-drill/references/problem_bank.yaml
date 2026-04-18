@@ -1,0 +1,1189 @@
+###############################################################################
+# Quant Interview Drill — Problem Bank
+# Based on "A Practical Guide to Quantitative Finance Interviews" (Green Book)
+# 60+ problems across 6 categories, 3 difficulty levels
+###############################################################################
+
+# =============================================================================
+# BRAIN TEASERS (BT) — Green Book Ch.2
+# =============================================================================
+
+- id: BT-001
+  category: brain_teasers
+  difficulty: hard
+  title: Screwy Pirates
+  problem: >
+    Five pirates discover a chest of 100 gold coins. They decide to distribute
+    the coins using the following scheme. The most senior pirate proposes a
+    distribution. All pirates vote on whether to accept it. If at least half
+    vote for it, the distribution is accepted. Otherwise the proposer is thrown
+    overboard and the next most senior pirate makes a proposal. Pirates are
+    perfectly logical, greedy, and prefer to stay alive. What distribution does
+    the most senior pirate propose?
+  hint: >
+    Work backwards from the case where only two pirates remain. Think about what
+    the minimum bribe is to secure each pirate's vote.
+  solution: >
+    Work backwards. With 2 pirates: P4 takes all 100, P5 gets 0. With 3: P3
+    offers P5 one coin (better than 0), keeps 99. With 4: P2 offers P4 one coin,
+    keeps 99. With 5: P1 offers P3 one coin and P5 one coin, keeps 98. The
+    distribution is (98, 0, 1, 0, 1).
+  concepts: [backward induction, game theory, logic]
+
+- id: BT-002
+  category: brain_teasers
+  difficulty: medium
+  title: Tiger and Sheep
+  problem: >
+    100 tigers and 1 sheep are on a magical island. Any tiger that eats the
+    sheep will turn into a sheep (and could then be eaten by another tiger).
+    Tigers are perfectly logical and want to survive above all else. Does the
+    sheep get eaten?
+  hint: >
+    Start with small cases. What happens with 1 tiger and 1 sheep? 2 tigers?
+    3 tigers? Look for a pattern based on odd/even.
+  solution: >
+    With 1 tiger: it eats the sheep safely (no other tigers). With 2: neither
+    eats because the eater becomes a sheep and gets eaten by the other. With 3:
+    a tiger eats because 2 tigers with a sheep is safe (see n=2). The pattern:
+    odd number of tigers — sheep gets eaten; even — sheep is safe. 100 is even,
+    so the sheep survives.
+  concepts: [induction, parity, game theory]
+
+- id: BT-003
+  category: brain_teasers
+  difficulty: medium
+  title: Burning Ropes
+  problem: >
+    You have two ropes, each of which takes exactly one hour to burn completely.
+    However, the ropes burn at non-uniform rates (different sections may burn
+    at different speeds). How can you measure exactly 45 minutes?
+  hint: >
+    You can light a rope from both ends simultaneously. What does that give you?
+    Can you combine timings from two ropes?
+  solution: >
+    Light rope 1 from both ends and rope 2 from one end simultaneously. Rope 1
+    burns out in 30 minutes. At that moment, light rope 2 from the other end as
+    well. Rope 2 had 30 minutes of burn left, but now burning from both ends it
+    finishes in 15 more minutes. Total: 30 + 15 = 45 minutes.
+  concepts: [lateral thinking, simultaneous processes]
+
+- id: BT-004
+  category: brain_teasers
+  difficulty: medium
+  title: Defective Ball
+  problem: >
+    You have 12 balls, one of which is defective (either heavier or lighter
+    than the rest). You have a balance scale and can make exactly 3 weighings.
+    How do you find the defective ball and determine whether it's heavier or
+    lighter?
+  hint: >
+    Divide balls into 3 groups of 4 for the first weighing. Each weighing has
+    3 outcomes (left heavy, balanced, right heavy), giving 3^3 = 27 total
+    outcomes, which is enough to identify 1 of 24 possibilities (12 balls x
+    2 states).
+  solution: >
+    Weighing 1: Compare balls 1-4 vs 5-8. Case A (balanced): defective is in
+    9-12. Weigh 9,10,11 vs 1,2,3. If balanced, 12 is defective; weigh against
+    any ball. If not balanced, you know heavy/light side; weigh two suspects
+    against each other. Case B (unbalanced): keep track of heavy/light sides.
+    Swap some balls between sides and add known-good balls for weighing 2 to
+    narrow down. Weighing 3 resolves the final candidate.
+  concepts: [information theory, ternary search, systematic elimination]
+
+- id: BT-005
+  category: brain_teasers
+  difficulty: hard
+  title: Horse Race (Minimum Races)
+  problem: >
+    You have 25 horses and a racetrack that can race 5 at a time. There is no
+    stopwatch — you can only observe relative finishing order. What is the
+    minimum number of races needed to find the top 3 horses?
+  hint: >
+    First race all horses in groups of 5 (that's 5 races). Then think about
+    which horses can be eliminated based on transitive ordering. You'll need
+    one more clever race.
+  solution: >
+    Race 1-5: Race 5 groups of 5. Race 6: Race the winners of each group. Now
+    the winner of race 6 is the overall fastest. Eliminate: all horses that
+    finished behind 3rd place winner in race 6 (entire groups 4 and 5), horses
+    that finished 3rd or worse in group of race-6's 2nd place finisher, and
+    horses that finished 2nd or worse in group of race-6's 3rd place finisher.
+    Race 7: Race the remaining 5 candidates. Top 2 finishers join the overall
+    winner as top 3. Answer: 7 races.
+  concepts: [tournament theory, elimination, combinatorial optimization]
+
+- id: BT-006
+  category: brain_teasers
+  difficulty: easy
+  title: Coin Piles in the Dark
+  problem: >
+    You have 1000 coins on a table. 980 show tails and 20 show heads. You are
+    blindfolded and cannot feel which side is up. You can flip any coins you
+    want. Divide the coins into two groups such that each group has the same
+    number of heads.
+  hint: >
+    You don't need to know which coins are heads. Just separate a specific
+    number of coins into a new group, then flip all of them.
+  solution: >
+    Take any 20 coins and put them in a separate pile. Flip all 20 coins in
+    this pile. If k of the 20 coins you picked were originally heads, then
+    the remaining pile has (20 - k) heads. Your pile of 20 had k heads; after
+    flipping, it has (20 - k) heads. Both piles now have the same number of
+    heads.
+  concepts: [invariant, complementary counting, symmetry]
+
+- id: BT-007
+  category: brain_teasers
+  difficulty: easy
+  title: Mislabeled Bags
+  problem: >
+    You have three bags, one with all white balls, one with all black balls,
+    and one with a mix of white and black balls. Each bag is labeled, but ALL
+    labels are wrong. You can draw one ball from one bag. How do you correctly
+    label all three bags?
+  hint: >
+    Since all labels are wrong, the bag labeled "Mixed" definitely is NOT mixed.
+    Draw from that bag.
+  solution: >
+    Draw from the bag labeled "Mixed." Since the label is wrong, it's either
+    all-white or all-black. Say you draw white — it's the all-white bag. Now
+    the bag labeled "White" is wrong, so it's either black or mixed. It can't
+    be white (that's identified), so the bag labeled "White" is mixed (it can't
+    be black because the bag labeled "Black" can't be black either). Therefore
+    bag labeled "Black" is actually all-black — wait, that's wrong too. Let me
+    redo: bag labeled "White" can't be white, can't be all-white (identified),
+    so it's either all-black or mixed. Bag labeled "Black" can't be black. Bag
+    labeled "White" must be all-black, and bag labeled "Black" must be mixed.
+  concepts: [constraint satisfaction, process of elimination]
+
+- id: BT-008
+  category: brain_teasers
+  difficulty: hard
+  title: Prisoners and Light Switch
+  problem: >
+    100 prisoners are each placed in separate rooms. There's a room with a
+    light switch (initially off). Each day, a random prisoner is taken to the
+    room. At any time, any prisoner can declare "All 100 of us have visited
+    this room." If correct, they go free; if wrong, they all die. They can
+    strategize beforehand. How do they guarantee their freedom?
+  hint: >
+    Designate one prisoner as the "counter." Only the counter turns the light
+    off; everyone else turns it on at most once.
+  solution: >
+    Designate one prisoner as the counter. All other 99 prisoners follow this
+    rule: if you enter the room and the light is off and you haven't turned it
+    on before, turn it on. Otherwise, leave it. The counter: if the light is
+    on, turn it off and increment your count. When the counter reaches 99,
+    declare that all 100 have visited. This guarantees correctness because each
+    non-counter contributes exactly one "on" signal.
+  concepts: [protocol design, counting, information passing]
+
+- id: BT-009
+  category: brain_teasers
+  difficulty: medium
+  title: Chameleon Colors
+  problem: >
+    On an island there are 13 red, 15 green, and 17 blue chameleons. When two
+    chameleons of different colors meet, they both change to the third color.
+    Can all chameleons end up the same color?
+  hint: >
+    Consider the differences between population counts modulo 3. How does a
+    meeting change these differences?
+  solution: >
+    When two chameleons of different colors meet, one color decreases by 2 and
+    another increases by 2. The differences between any two color counts change
+    by a multiple of 3. Initially: 13, 15, 17. Differences: 15-13=2, 17-15=2,
+    17-13=4. For all to be the same color, two counts must be 0 and one must
+    be 45. The differences from 0 must be 0 and 45. Since 2 mod 3 = 2 and
+    we can only change differences by multiples of 3, we can never make all
+    differences divisible by 3. Therefore it's impossible.
+  concepts: [invariant, modular arithmetic, impossibility proof]
+
+- id: BT-010
+  category: brain_teasers
+  difficulty: easy
+  title: Breaking a Chocolate Bar
+  problem: >
+    You have a rectangular chocolate bar made up of m x n squares. How many
+    breaks does it take to completely break the bar into individual squares?
+    You can only break one piece at a time along a straight line.
+  hint: >
+    Each break increases the number of pieces by exactly 1.
+  solution: >
+    You start with 1 piece and need mn pieces. Each break increases the count
+    by exactly 1 (you take one piece and break it into two). Therefore you need
+    mn - 1 breaks. The answer is independent of strategy.
+  concepts: [invariant, counting, induction]
+
+# =============================================================================
+# CALCULUS & LINEAR ALGEBRA (CA) — Green Book Ch.3
+# =============================================================================
+
+- id: CA-001
+  category: calculus
+  difficulty: medium
+  title: Maximize the Fence Area
+  problem: >
+    You have 100 meters of fencing to enclose a rectangular area against a
+    straight river (no fence needed on the river side). What dimensions maximize
+    the enclosed area?
+  hint: >
+    Let x be the side perpendicular to the river. Express area as A = x(100 - 2x)
+    and take the derivative.
+  solution: >
+    Let x be the two sides perpendicular to the river, y be the side parallel.
+    Constraint: 2x + y = 100, so y = 100 - 2x. Area A = xy = x(100 - 2x) =
+    100x - 2x^2. dA/dx = 100 - 4x = 0 gives x = 25. Then y = 50. Maximum
+    area = 25 * 50 = 1250 square meters.
+  concepts: [optimization, derivatives, constraints]
+
+- id: CA-002
+  category: calculus
+  difficulty: hard
+  title: Integration by Parts — ln(x)
+  problem: >
+    Evaluate the integral of x^2 * ln(x) dx.
+  hint: >
+    Use integration by parts with u = ln(x) and dv = x^2 dx.
+  solution: >
+    Let u = ln(x), dv = x^2 dx. Then du = (1/x) dx, v = x^3/3. By integration
+    by parts: integral = (x^3/3)ln(x) - integral of (x^3/3)(1/x)dx =
+    (x^3/3)ln(x) - integral of x^2/3 dx = (x^3/3)ln(x) - x^3/9 + C.
+  concepts: [integration by parts, logarithmic functions]
+
+- id: CA-003
+  category: calculus
+  difficulty: medium
+  title: Taylor Series of e^x
+  problem: >
+    Write the Taylor series expansion of e^x around x = 0. Use it to
+    approximate e^0.1 to 4 decimal places. How many terms do you need?
+  hint: >
+    The Taylor series of e^x = sum of x^n / n! for n = 0 to infinity. The
+    error after n terms is bounded by the next term.
+  solution: >
+    e^x = 1 + x + x^2/2! + x^3/3! + ... For x = 0.1: e^0.1 approx 1 + 0.1 +
+    0.005 + 0.000167 + 0.0000042 = 1.10517... The exact value is 1.10517...
+    Four terms (up to x^3/3!) give 1.10517 which is accurate to 4 decimal
+    places. The 5th term is 4.2e-6 which is below the required precision.
+  concepts: [Taylor series, approximation, error bounds]
+
+- id: CA-004
+  category: calculus
+  difficulty: hard
+  title: Newton's Method for Square Root
+  problem: >
+    Use Newton's method to derive an iterative formula for computing sqrt(a).
+    Starting from x_0 = 1, compute sqrt(2) to 4 decimal places. How many
+    iterations are needed?
+  hint: >
+    Finding sqrt(a) is equivalent to finding the root of f(x) = x^2 - a.
+    Newton's formula: x_{n+1} = x_n - f(x_n)/f'(x_n).
+  solution: >
+    f(x) = x^2 - a, f'(x) = 2x. Newton's iteration: x_{n+1} = x_n -
+    (x_n^2 - a)/(2x_n) = (x_n + a/x_n)/2. For a=2, x_0=1: x_1 = (1+2)/2 =
+    1.5, x_2 = (1.5 + 2/1.5)/2 = 1.41667, x_3 = (1.41667 + 2/1.41667)/2 =
+    1.41422. After 3 iterations we have 1.41422, accurate to 4 decimal places
+    (sqrt(2) = 1.41421...). Newton's method converges quadratically.
+  concepts: [Newton's method, root finding, quadratic convergence]
+
+- id: CA-005
+  category: calculus
+  difficulty: hard
+  title: Eigenvalues of a 2x2 Matrix
+  problem: >
+    Find the eigenvalues and eigenvectors of the matrix A = [[4, 2], [1, 3]].
+  hint: >
+    Eigenvalues satisfy det(A - lambda*I) = 0, which gives a quadratic
+    equation in lambda.
+  solution: >
+    det(A - lambda*I) = (4-lambda)(3-lambda) - 2*1 = lambda^2 - 7*lambda + 10
+    = (lambda-5)(lambda-2) = 0. Eigenvalues: lambda_1 = 5, lambda_2 = 2.
+    For lambda=5: (A-5I)v = 0 gives [[-1,2],[1,-2]]v = 0, so v_1 = [2,1].
+    For lambda=2: (A-2I)v = 0 gives [[2,2],[1,1]]v = 0, so v_2 = [1,-1].
+  concepts: [eigenvalues, eigenvectors, characteristic polynomial]
+
+- id: CA-006
+  category: calculus
+  difficulty: medium
+  title: Cholesky Decomposition
+  problem: >
+    Perform Cholesky decomposition on the matrix A = [[4, 2], [2, 5]]. Verify
+    that A = LL^T where L is lower triangular.
+  hint: >
+    L = [[l11, 0], [l21, l22]]. Use A = LL^T and match entries to solve for
+    l11, l21, l22.
+  solution: >
+    A = LL^T. Entry (1,1): l11^2 = 4, so l11 = 2. Entry (2,1): l21*l11 = 2,
+    so l21 = 1. Entry (2,2): l21^2 + l22^2 = 5, so 1 + l22^2 = 5, l22 = 2.
+    L = [[2, 0], [1, 2]]. Verify: LL^T = [[2,0],[1,2]] * [[2,1],[0,2]] =
+    [[4,2],[2,5]] = A. Confirmed.
+  concepts: [Cholesky decomposition, positive definite matrices, linear algebra]
+
+- id: CA-007
+  category: calculus
+  difficulty: easy
+  title: L'Hopital's Rule
+  problem: >
+    Evaluate the limit as x -> 0 of (e^x - 1 - x) / x^2.
+  hint: >
+    Both numerator and denominator approach 0 as x -> 0. Apply L'Hopital's rule
+    (possibly twice).
+  solution: >
+    At x=0: numerator = e^0 - 1 - 0 = 0, denominator = 0. Apply L'Hopital:
+    lim (e^x - 1) / (2x). At x=0: 0/0 again. Apply L'Hopital again:
+    lim e^x / 2 = 1/2. The answer is 1/2.
+  concepts: [limits, L'Hopital's rule, indeterminate forms]
+
+- id: CA-008
+  category: calculus
+  difficulty: easy
+  title: Chain Rule Application
+  problem: >
+    Let f(x) = e^(x^2 + 3x). Find f'(x) and evaluate f'(0).
+  hint: >
+    Use the chain rule: d/dx[e^g(x)] = e^g(x) * g'(x).
+  solution: >
+    f'(x) = e^(x^2 + 3x) * (2x + 3). At x=0: f'(0) = e^0 * 3 = 3.
+  concepts: [chain rule, exponential functions, derivatives]
+
+- id: CA-009
+  category: calculus
+  difficulty: medium
+  title: Multivariable Optimization
+  problem: >
+    Find the minimum of f(x, y) = x^2 + y^2 + xy - 6x - 9y + 20.
+  hint: >
+    Take partial derivatives with respect to x and y, set them to zero, and
+    solve the system.
+  solution: >
+    df/dx = 2x + y - 6 = 0; df/dy = 2y + x - 9 = 0. From the first equation:
+    y = 6 - 2x. Substituting: 2(6-2x) + x - 9 = 0 => 12 - 4x + x - 9 = 0 =>
+    3x = 3 => x = 1, y = 4. Second derivative test: f_xx = 2, f_yy = 2,
+    f_xy = 1. D = f_xx*f_yy - f_xy^2 = 4 - 1 = 3 > 0 and f_xx > 0, so
+    (1, 4) is a minimum. f(1, 4) = 1 + 16 + 4 - 6 - 36 + 20 = -1.
+  concepts: [partial derivatives, optimization, Hessian]
+
+- id: CA-010
+  category: calculus
+  difficulty: hard
+  title: ODE — Exponential Growth and Decay
+  problem: >
+    Solve the ODE dy/dt = -ky + A where k > 0 and A is a constant, with
+    initial condition y(0) = y_0. Interpret the solution in terms of mean
+    reversion.
+  hint: >
+    This is a first-order linear ODE. Use integrating factor e^(kt) or
+    recognize the equilibrium solution y_eq = A/k.
+  solution: >
+    Rewrite as dy/dt + ky = A. Integrating factor: e^(kt). Multiply both sides:
+    d/dt[y*e^(kt)] = A*e^(kt). Integrate: y*e^(kt) = (A/k)*e^(kt) + C.
+    So y(t) = A/k + C*e^(-kt). Using y(0) = y_0: C = y_0 - A/k. Solution:
+    y(t) = A/k + (y_0 - A/k)*e^(-kt). As t -> infinity, y -> A/k (the
+    equilibrium). This is the Ornstein-Uhlenbeck mean-reversion model in
+    continuous time, fundamental in interest rate modeling.
+  concepts: [ODE, integrating factor, mean reversion, Vasicek model]
+
+# =============================================================================
+# PROBABILITY (PR) — Green Book Ch.4
+# =============================================================================
+
+- id: PR-001
+  category: probability
+  difficulty: medium
+  title: Birthday Problem
+  problem: >
+    What is the minimum number of people needed in a room so that the
+    probability of at least two sharing a birthday exceeds 50%? Assume 365
+    days, no leap years, and uniform distribution.
+  hint: >
+    It's easier to compute P(all different) = 365/365 * 364/365 * 363/365 * ...
+    and find when 1 - P(all different) > 0.5.
+  solution: >
+    P(all different for n people) = (365/365)(364/365)...(366-n)/365. Compute:
+    For n=22, P(all different) approx 0.524, so P(match) approx 0.476 < 0.5.
+    For n=23, P(all different) approx 0.493, so P(match) approx 0.507 > 0.5.
+    Answer: 23 people. This is surprisingly low and illustrates the birthday
+    paradox.
+  concepts: [complementary counting, probability, birthday paradox]
+
+- id: PR-002
+  category: probability
+  difficulty: hard
+  title: Drunk Passenger Problem
+  problem: >
+    100 passengers board a plane with 100 seats. The first passenger is drunk
+    and sits in a random seat. Each subsequent passenger sits in their assigned
+    seat if available, or picks a random empty seat otherwise. What's the
+    probability that passenger 100 sits in their assigned seat?
+  hint: >
+    Focus on which seat gets taken — seat 1 or seat 100. At each step, the
+    process ends when either seat 1 or seat 100 is chosen by someone displaced.
+    By symmetry...
+  solution: >
+    The key insight is that the last seat will be either seat 1 or seat 100
+    (never any other seat, because any other displaced passenger would take
+    their own seat if it were empty). By symmetry, seat 1 and seat 100 are
+    equally likely to be the last seat remaining. Therefore, P(passenger 100
+    gets their own seat) = 1/2. This holds regardless of the number of
+    passengers.
+  concepts: [symmetry, recursive reasoning, random permutations]
+
+- id: PR-003
+  category: probability
+  difficulty: medium
+  title: Poker — Full House Probability
+  problem: >
+    In a standard 5-card poker hand, what is the probability of getting a full
+    house (three of one rank and two of another)?
+  hint: >
+    Count the ways to choose the rank for three-of-a-kind, choose 3 suits,
+    then choose the rank for the pair, and choose 2 suits. Divide by C(52,5).
+  solution: >
+    Ways to get a full house: Choose rank for trips: C(13,1) = 13. Choose 3
+    suits: C(4,3) = 4. Choose rank for pair: C(12,1) = 12. Choose 2 suits:
+    C(4,2) = 6. Total full houses = 13 * 4 * 12 * 6 = 3744. Total hands =
+    C(52,5) = 2,598,960. Probability = 3744/2598960 = 0.00144 or about 0.14%.
+  concepts: [combinatorics, counting, poker probabilities]
+
+- id: PR-004
+  category: probability
+  difficulty: medium
+  title: Monty Hall Problem
+  problem: >
+    You are on a game show with three doors. Behind one door is a car; behind
+    the other two are goats. You pick a door (say door 1). The host, who knows
+    what's behind each door, opens another door (say door 3) showing a goat.
+    Should you switch to door 2?
+  hint: >
+    Consider the probability that your initial choice was correct (1/3) versus
+    the probability it was wrong (2/3). What does the host's action tell you?
+  solution: >
+    Initially P(car behind door 1) = 1/3, P(car behind door 2 or 3) = 2/3.
+    The host always reveals a goat, so opening door 3 doesn't change your
+    initial 1/3 probability. The 2/3 probability now concentrates entirely on
+    door 2. Switching gives you 2/3 chance of winning; staying gives 1/3. You
+    should always switch.
+  concepts: [conditional probability, Bayes' theorem, information update]
+
+- id: PR-005
+  category: probability
+  difficulty: hard
+  title: Coupon Collector Problem
+  problem: >
+    There are n types of coupons. Each time you collect a coupon, it is
+    independently and uniformly randomly one of the n types. What is the
+    expected number of coupons needed to collect all n types?
+  hint: >
+    After collecting k distinct types, the probability of getting a new type
+    is (n-k)/n. The waiting time for each new type follows a geometric
+    distribution.
+  solution: >
+    After collecting k types, P(new type) = (n-k)/n. Expected coupons for the
+    (k+1)-th new type = n/(n-k). Total expected = sum_{k=0}^{n-1} n/(n-k) =
+    n * sum_{k=1}^{n} 1/k = n * H_n, where H_n is the n-th harmonic number.
+    For n = 10: E = 10 * H_10 = 10 * 2.9290 approx 29.3. Approximately
+    n * ln(n) + 0.577n for large n.
+  concepts: [geometric distribution, harmonic series, linearity of expectation]
+
+- id: PR-006
+  category: probability
+  difficulty: hard
+  title: Gambler's Ruin
+  problem: >
+    A gambler starts with $k and bets $1 on each round of a fair coin flip
+    (heads wins $1, tails loses $1). They play until they reach $n or go broke.
+    What is the probability of reaching $n?
+  hint: >
+    Set up P(k) as the probability of reaching n starting from k. Use the
+    recurrence P(k) = 0.5*P(k+1) + 0.5*P(k-1) with boundary conditions
+    P(0) = 0 and P(n) = 1.
+  solution: >
+    The recurrence P(k) = 0.5*P(k+1) + 0.5*P(k-1) with P(0) = 0, P(n) = 1
+    has the general solution P(k) = A + Bk for a fair game. Applying boundary
+    conditions: A = 0, B = 1/n. So P(k) = k/n. The probability of reaching n
+    starting from k is simply k/n. For an unfair game with P(heads) = p != 0.5,
+    P(k) = (1 - (q/p)^k) / (1 - (q/p)^n) where q = 1 - p.
+  concepts: [random walk, difference equations, boundary conditions]
+
+- id: PR-007
+  category: probability
+  difficulty: medium
+  title: Connecting Noodles
+  problem: >
+    You have n noodles in a bowl. You randomly pick two ends and tie them
+    together, repeating until there are no free ends. What is the expected
+    number of loops formed?
+  hint: >
+    When picking the second end to tie to a first end, what fraction of the
+    remaining ends belong to the same noodle? Use linearity of expectation.
+  solution: >
+    Start with n noodles (2n ends). Pick one end; there are 2n-1 other ends.
+    P(loop with first noodle) = 1/(2n-1) (only 1 of 2n-1 ends is the other
+    end of the same noodle). After each tie, we reduce the problem. Expected
+    loops = 1/(2n-1) + 1/(2n-3) + ... + 1/3 + 1/1. This is the sum of
+    1/(2k-1) for k=1 to n, which equals H_{2n} - H_n/2 approximately, or
+    more precisely sum of reciprocals of odd numbers up to 2n-1.
+  concepts: [linearity of expectation, conditional probability, harmonic sum]
+
+- id: PR-008
+  category: probability
+  difficulty: easy
+  title: Dice Game — Expected Value
+  problem: >
+    You roll a fair six-sided die. If it shows 6, you win $10. Otherwise, you
+    lose $1. What is the expected value of this game? Should you play?
+  hint: >
+    E = P(6) * 10 + P(not 6) * (-1).
+  solution: >
+    E = (1/6)(10) + (5/6)(-1) = 10/6 - 5/6 = 5/6 approx $0.83. Since E > 0,
+    you should play. You expect to win about 83 cents per game on average.
+  concepts: [expected value, decision making]
+
+- id: PR-009
+  category: probability
+  difficulty: hard
+  title: Joint Default Probability
+  problem: >
+    Two bonds each have a 5% probability of default. Their defaults have a
+    correlation of 0.3. What is the probability that both default? What is the
+    probability that at least one defaults?
+  hint: >
+    Use the formula for correlation of Bernoulli variables:
+    rho = (P(both) - p1*p2) / sqrt(p1*(1-p1)*p2*(1-p2)).
+  solution: >
+    Let p = 0.05 (both have same default prob). Correlation formula:
+    0.3 = (P(both) - 0.05*0.05) / sqrt(0.05*0.95*0.05*0.95).
+    0.3 = (P(both) - 0.0025) / (0.05*0.95).
+    0.3 * 0.0475 = P(both) - 0.0025.
+    P(both) = 0.01425 + 0.0025 = 0.01675 (about 1.68%).
+    P(at least one) = P(A) + P(B) - P(both) = 0.05 + 0.05 - 0.01675 = 0.08325
+    (about 8.33%). Without correlation, P(both) would be 0.25% and P(at least
+    one) would be 9.75%. Correlation increases joint default significantly.
+  concepts: [correlation, Bernoulli, joint probability, credit risk]
+
+- id: PR-010
+  category: probability
+  difficulty: easy
+  title: Bayes' Theorem — Drug Test
+  problem: >
+    A drug test is 99% accurate (true positive and true negative both 99%).
+    If 0.5% of the population uses the drug, what is the probability that a
+    person who tests positive actually uses the drug?
+  hint: >
+    Apply Bayes' theorem. P(user|positive) = P(positive|user)*P(user) /
+    P(positive). Don't forget to account for false positives from the large
+    non-user population.
+  solution: >
+    P(user) = 0.005, P(positive|user) = 0.99, P(positive|non-user) = 0.01.
+    P(positive) = 0.99*0.005 + 0.01*0.995 = 0.00495 + 0.00995 = 0.01490.
+    P(user|positive) = 0.00495 / 0.01490 = 0.332 or about 33.2%. Despite the
+    99% accuracy, only 1 in 3 positive results is a true positive, because the
+    base rate is so low. This is the base rate fallacy.
+  concepts: [Bayes' theorem, base rate fallacy, false positive]
+
+# =============================================================================
+# STOCHASTIC PROCESSES (ST) — Green Book Ch.5
+# =============================================================================
+
+- id: ST-001
+  category: stochastic
+  difficulty: hard
+  title: Gambler's Ruin via Markov Chain
+  problem: >
+    A gambler plays a sequence of fair coin flips, winning or losing $1 each
+    round. Starting with $3, they stop when reaching $0 (ruin) or $5 (target).
+    Set up the Markov chain and find the probability of ruin.
+  hint: >
+    States are 0, 1, 2, 3, 4, 5. States 0 and 5 are absorbing. Write the
+    system of equations for P(ruin|start at state i).
+  solution: >
+    Let r_i = P(ruin starting from i). r_0 = 1, r_5 = 0. For 1 <= i <= 4:
+    r_i = 0.5*r_{i-1} + 0.5*r_{i+1}. This linear system yields r_i = 1 - i/5.
+    So r_3 = 1 - 3/5 = 2/5 = 0.4. The gambler has a 40% chance of ruin
+    starting from $3 with a $5 target. This matches the general result P(ruin)
+    = (n-k)/n for a fair game.
+  concepts: [Markov chains, absorbing states, gambler's ruin, difference equations]
+
+- id: ST-002
+  category: stochastic
+  difficulty: medium
+  title: Coin Triplet Game
+  problem: >
+    Two players each choose a sequence of three coin flips (e.g., HHT, THH).
+    A fair coin is repeatedly flipped and the first player whose sequence
+    appears wins. Player A chooses HHH. What should Player B choose to maximize
+    their winning probability?
+  hint: >
+    This is the Penney's game. The key insight is that for any sequence chosen
+    by Player A, Player B can always find a sequence that wins with probability
+    > 1/2. For HHH, think about what pattern tends to appear just before HHH.
+  solution: >
+    Player B should choose THH. Whenever HHH appears, it must have been
+    preceded by T at some point (starting from the beginning), which means THH
+    appeared first. P(THH beats HHH) = 7/8. This is Penney's non-transitive
+    game. No matter what Player A picks, Player B can find a sequence that wins
+    with probability >= 2/3.
+  concepts: [Penney's game, non-transitivity, Markov chains, conditional probability]
+
+- id: ST-003
+  category: stochastic
+  difficulty: medium
+  title: Drunk Man's Walk
+  problem: >
+    A drunk man stands at position 0 on a number line. Each step, he moves
+    +1 or -1 with equal probability. What is the expected number of steps to
+    reach position +1 or position -1 for the first time?
+  hint: >
+    Since he starts at 0 and each step moves him to +1 or -1 with equal
+    probability...
+  solution: >
+    From position 0, the very first step takes him to +1 or -1 with certainty.
+    Expected number of steps = 1. This is a trivial case but illustrates an
+    important principle. For the more interesting question "starting at 0,
+    expected time to reach +n or -n," the answer is n^2 (by the optional
+    stopping theorem applied to the martingale X_t^2 - t).
+  concepts: [random walk, stopping time, martingale]
+
+- id: ST-004
+  category: stochastic
+  difficulty: hard
+  title: Ticket Line Problem
+  problem: >
+    n people line up to buy tickets costing $5 each. n/2 people have a $5 bill
+    and n/2 have a $10 bill (n is even). The cashier starts with no change.
+    What is the probability that the cashier can make change for everyone?
+    Assume random ordering.
+  hint: >
+    This is related to the ballot problem and Catalan numbers. Think about paths
+    that never go below zero.
+  solution: >
+    This is the ballot problem. We need the number of $5 bills to always be >=
+    the number of $10 bills at every prefix. With n/2 of each type, this is
+    equivalent to counting Dyck paths. By the reflection principle, the
+    probability = 1/(n/2 + 1) = 2/(n + 2). For example, with n = 10 (5 of
+    each), P = 2/12 = 1/6.
+  concepts: [ballot problem, Catalan numbers, reflection principle]
+
+- id: ST-005
+  category: stochastic
+  difficulty: hard
+  title: World Series Probability
+  problem: >
+    Two teams play a best-of-7 series. Team A wins each game with probability
+    p = 0.6. What is the probability that Team A wins the series?
+  hint: >
+    Team A wins by winning 4 games before Team B does. Consider the negative
+    binomial distribution: A needs exactly 4 wins in at most 7 games.
+  solution: >
+    P(A wins in 4 games) = p^4. P(A wins in 5) = C(4,3)*p^3*(1-p)*p^1 =
+    4*p^4*(1-p). P(A wins in 6) = C(5,3)*p^3*(1-p)^2*p = 10*p^4*(1-p)^2.
+    P(A wins in 7) = C(6,3)*p^3*(1-p)^3*p = 20*p^4*(1-p)^3. Total:
+    p^4[1 + 4(1-p) + 10(1-p)^2 + 20(1-p)^3]. With p=0.6:
+    0.1296[1 + 1.6 + 1.6 + 1.28] = 0.1296 * 5.48 = 0.7102. Team A has about
+    a 71% chance of winning the series (up from 60% per game).
+  concepts: [negative binomial, series pricing, combinatorics]
+
+- id: ST-006
+  category: stochastic
+  difficulty: hard
+  title: Dynamic Card Game — Optimal Stopping
+  problem: >
+    Cards numbered 1 through n are shuffled and revealed one at a time. After
+    each reveal, you can choose to stop and receive that card's value divided
+    by n as your payoff (normalized to [0,1]). What is the optimal strategy
+    for n = 3?
+  hint: >
+    Work backwards from the last card. At each step, compare the current
+    card's value to the expected value of continuing.
+  solution: >
+    With 3 cards, work backwards. If you reach card 3 (last), you must take
+    it; E = 2 (average of 1,2,3). Wait — let's think carefully. At step 3,
+    you take whatever's left. At step 2, with one card revealed, you see the
+    second card. Take it if its value exceeds E[remaining]. At step 1, take
+    if value exceeds E[optimal play on remaining 2]. By backward induction:
+    E[stopping at last card] = E[remaining card]. Threshold at step 2 equals
+    the expected last card. For n=3: optimal strategy is to take card 1 if
+    it's 3; otherwise take card 2 if it's the larger of the remaining;
+    otherwise take card 3. Expected payoff is 5/3 (unnormalized) or about
+    1.67/3 = 0.556.
+  concepts: [optimal stopping, dynamic programming, backward induction]
+
+- id: ST-007
+  category: stochastic
+  difficulty: medium
+  title: Ito's Lemma — Simple Application
+  problem: >
+    Let W_t be standard Brownian motion. Use Ito's lemma to find d(W_t^2).
+    What is E[W_t^2]?
+  hint: >
+    Ito's lemma for f(W_t): df = f'(W_t)dW_t + (1/2)f''(W_t)dt. Apply with
+    f(x) = x^2.
+  solution: >
+    f(x) = x^2, f'(x) = 2x, f''(x) = 2. By Ito's lemma:
+    d(W_t^2) = 2W_t dW_t + (1/2)(2)dt = 2W_t dW_t + dt.
+    Integrating: W_t^2 = 2*integral(W_s dW_s, 0, t) + t.
+    Taking expectations: E[W_t^2] = 0 + t = t (since the stochastic integral
+    has zero expectation). This confirms Var(W_t) = t.
+  concepts: [Ito's lemma, Brownian motion, stochastic calculus]
+
+- id: ST-008
+  category: stochastic
+  difficulty: hard
+  title: Geometric Brownian Motion
+  problem: >
+    A stock price follows dS = mu*S*dt + sigma*S*dW where mu = 0.1 and
+    sigma = 0.3. Use Ito's lemma to find d(ln S). What is the distribution
+    of S_T? If S_0 = 100 and T = 1, what is E[S_T] and the median of S_T?
+  hint: >
+    Apply Ito's lemma with f(S) = ln(S). Remember f'(S) = 1/S and
+    f''(S) = -1/S^2.
+  solution: >
+    f(S) = ln(S). Ito's lemma: d(ln S) = (1/S)(mu*S dt + sigma*S dW) +
+    (1/2)(-1/S^2)(sigma*S)^2 dt = (mu - sigma^2/2)dt + sigma*dW. So
+    ln(S_T/S_0) ~ N((mu - sigma^2/2)T, sigma^2*T). With mu=0.1, sigma=0.3,
+    T=1: ln(S_T/100) ~ N(0.055, 0.09). E[S_T] = S_0*e^(mu*T) = 100*e^0.1 =
+    110.52. Median = S_0*e^((mu-sigma^2/2)T) = 100*e^0.055 = 105.65. The mean
+    exceeds the median because the lognormal distribution is right-skewed.
+  concepts: [GBM, Ito's lemma, lognormal distribution, drift adjustment]
+
+- id: ST-009
+  category: stochastic
+  difficulty: medium
+  title: Martingale Betting Strategy
+  problem: >
+    A gambler uses the martingale strategy: bet $1, and after each loss, double
+    the bet. After the first win, stop. With a fair coin, what is the expected
+    profit? What is the catch?
+  hint: >
+    After k losses followed by a win, the total bet is 1 + 2 + ... + 2^(k-1)
+    + 2^k and the payout is 2^k. What's the net profit?
+  solution: >
+    After k losses and then a win, total wagered = 1 + 2 + 4 + ... + 2^k =
+    2^(k+1) - 1. You win 2^k on the final bet. Profit = 2^k - (2^(k+1) - 1 -
+    2^k) = 2^k - (2^k - 1) = 1. You always profit exactly $1! Expected
+    profit = $1. The catch: you need potentially infinite bankroll. With finite
+    bankroll B, there's a small probability 1/2^k of losing 2^k - 1 dollars.
+    Expected value is still 0 for a fair game (or negative with table limits).
+    The strategy doesn't create edge — it just redistributes risk.
+  concepts: [martingale strategy, risk of ruin, expected value, gambler's fallacy]
+
+- id: ST-010
+  category: stochastic
+  difficulty: easy
+  title: Properties of Brownian Motion
+  problem: >
+    Let W_t be a standard Brownian motion. State whether each is true or false
+    and explain: (a) E[W_5] = 0. (b) Var(W_5 - W_2) = 3. (c) W_5 and W_3
+    are independent. (d) W_5 - W_3 and W_3 - W_1 are independent.
+  hint: >
+    Recall the key properties: W_0 = 0, increments are normal with variance
+    equal to time difference, non-overlapping increments are independent.
+  solution: >
+    (a) True. E[W_t] = 0 for all t. (b) True. Var(W_5 - W_2) = 5 - 2 = 3
+    by independent increments. (c) False. W_5 and W_3 share the path up to
+    time 3, so Cov(W_5, W_3) = min(5,3) = 3 != 0. (d) True. These are
+    non-overlapping increments: [1,3] and [3,5]. Non-overlapping increments
+    of BM are independent.
+  concepts: [Brownian motion, independent increments, covariance, stationarity]
+
+# =============================================================================
+# FINANCE (FI) — Green Book Ch.6
+# =============================================================================
+
+- id: FI-001
+  category: finance
+  difficulty: easy
+  title: Put-Call Parity
+  problem: >
+    A European call option on a non-dividend-paying stock is priced at $10.
+    The stock price is $100, the strike is $95, the risk-free rate is 5%,
+    and time to expiry is 1 year. What is the fair price of the corresponding
+    European put option?
+  hint: >
+    Put-call parity: C - P = S - K*e^(-rT). Solve for P.
+  solution: >
+    C - P = S - K*e^(-rT). 10 - P = 100 - 95*e^(-0.05*1) = 100 - 95*0.9512
+    = 100 - 90.37 = 9.63. P = 10 - 9.63 = $0.37. The put is cheap because
+    the stock price is well above the strike.
+  concepts: [put-call parity, European options, no-arbitrage]
+
+- id: FI-002
+  category: finance
+  difficulty: medium
+  title: Early Exercise of American Options
+  problem: >
+    Is it ever optimal to exercise an American call option on a non-dividend-
+    paying stock before expiration? What about an American put? Explain.
+  hint: >
+    For the call, compare the value of holding vs exercising immediately.
+    What is the "time value" of the option? For the put, think about deeply
+    in-the-money scenarios.
+  solution: >
+    American call on non-dividend stock: NEVER exercise early. The call is
+    always worth at least S - K*e^(-rT) > S - K (the intrinsic value), so
+    you're better off selling than exercising. Equivalently, holding preserves
+    the time value and the interest earned on deferring the strike payment.
+    American put: CAN be optimal to exercise early. A deeply ITM put (stock
+    near 0) has intrinsic value near K but the option is bounded by K*e^(-rT)
+    if held. Early exercise lets you invest K now. The critical stock price
+    below which to exercise exists and can be determined numerically.
+  concepts: [early exercise, time value, American options]
+
+- id: FI-003
+  category: finance
+  difficulty: hard
+  title: Black-Scholes Derivation Sketch
+  problem: >
+    Sketch the key steps in deriving the Black-Scholes PDE for a European call
+    option. What assumptions are needed? What is the resulting PDE?
+  hint: >
+    Form a delta-hedged portfolio (long option, short delta shares). Apply
+    Ito's lemma to the option price. The portfolio is riskless, so it must
+    earn the risk-free rate.
+  solution: >
+    Assumptions: GBM for stock, no dividends, constant r and sigma, continuous
+    trading, no transaction costs. Let V(S,t) be option price. Ito's lemma:
+    dV = (V_t + mu*S*V_S + 0.5*sigma^2*S^2*V_SS)dt + sigma*S*V_S*dW.
+    Form portfolio Pi = V - V_S * S (delta hedge). dPi = (V_t + 0.5*sigma^2
+    *S^2*V_SS)dt. This is riskless, so dPi = r*Pi*dt. Therefore:
+    V_t + 0.5*sigma^2*S^2*V_SS + r*S*V_S - r*V = 0. This is the Black-Scholes
+    PDE. Boundary condition for call: V(S,T) = max(S-K, 0). The drift mu
+    disappears — the option price is independent of expected return.
+  concepts: [Black-Scholes PDE, delta hedging, risk-neutral pricing, Ito's lemma]
+
+- id: FI-004
+  category: finance
+  difficulty: medium
+  title: Delta Hedging P&L
+  problem: >
+    You sold a call option and delta-hedged by buying Delta shares. The stock
+    moves up by $1 over a small time interval. Your delta was 0.5 and gamma
+    was 0.03. Approximately what is your hedging P&L (the gap between option
+    loss and hedge gain)?
+  hint: >
+    The option price changes by approximately Delta*dS + 0.5*Gamma*(dS)^2.
+    Your hedge gains Delta*dS. The difference is the gamma effect.
+  solution: >
+    Option price change: approx 0.5*1 + 0.5*0.03*1^2 = 0.50 + 0.015 = 0.515.
+    Hedge gain: 0.5*1 = 0.50. Net P&L = 0.50 - 0.515 = -$0.015. You lose
+    money because you're short gamma. A delta-hedged short option position
+    loses 0.5*Gamma*(dS)^2 from discrete hedging. This gamma loss is offset
+    over time by theta (time decay) income.
+  concepts: [delta hedging, gamma, theta-gamma tradeoff]
+
+- id: FI-005
+  category: finance
+  difficulty: easy
+  title: Bull Spread Payoff
+  problem: >
+    You buy a call with strike $50 for $5 and sell a call with strike $60 for
+    $2, both on the same underlying with the same expiry. Draw and describe
+    the payoff diagram. What is the max profit, max loss, and breakeven?
+  hint: >
+    Net premium paid = $3. The spread caps your upside at the difference in
+    strikes.
+  solution: >
+    Net premium = 5 - 2 = $3 (debit). Below $50: both expire worthless, loss
+    = $3. Between $50 and $60: long call has value (S-50), short call worthless.
+    Profit = (S-50) - 3. Above $60: long call value (S-50), short call liability
+    (S-60). Net payoff = 10 - 3 = $7. Max profit = $7 (when S >= 60). Max loss
+    = $3 (when S <= 50). Breakeven = $53 (where S - 50 - 3 = 0).
+  concepts: [bull spread, option strategies, payoff diagrams]
+
+- id: FI-006
+  category: finance
+  difficulty: hard
+  title: Binary (Digital) Option Pricing
+  problem: >
+    A cash-or-nothing binary call pays $1 if S_T > K and $0 otherwise. Using
+    the Black-Scholes framework, what is the price of this option? Express in
+    terms of N(d2).
+  hint: >
+    The binary call payoff is the derivative of the vanilla call payoff with
+    respect to K (in a sense). In the risk-neutral world, the price is the
+    discounted probability that S_T > K.
+  solution: >
+    Under risk-neutral measure, P(S_T > K) = N(d2) where d2 = [ln(S/K) +
+    (r - sigma^2/2)T] / (sigma*sqrt(T)). Price = e^(-rT) * N(d2). This is
+    simply the discounted risk-neutral probability of finishing in-the-money.
+    Note: the delta of a binary option can be very large near the strike at
+    expiry, making it difficult to hedge.
+  concepts: [binary options, risk-neutral pricing, Black-Scholes]
+
+- id: FI-007
+  category: finance
+  difficulty: hard
+  title: Value at Risk Calculation
+  problem: >
+    A portfolio of $10 million has a daily return that is normally distributed
+    with mean 0.05% and standard deviation 1.5%. What is the 1-day 95% VaR?
+    What is the 10-day 99% VaR?
+  hint: >
+    VaR_alpha = -(mu - z_alpha * sigma) * Portfolio_value, where z_0.95 = 1.645
+    and z_0.99 = 2.326. For multi-day, scale sigma by sqrt(T).
+  solution: >
+    Daily mu = 0.0005, sigma = 0.015. 1-day 95% VaR: VaR = -(0.0005 - 1.645*
+    0.015) * 10M = -(0.0005 - 0.02468) * 10M = 0.02418 * 10M = $241,800.
+    10-day 99% VaR: sigma_10 = 0.015 * sqrt(10) = 0.04743. mu_10 = 0.0005*10
+    = 0.005. VaR = -(0.005 - 2.326*0.04743) * 10M = -(0.005 - 0.11032) * 10M
+    = 0.10532 * 10M = $1,053,200.
+  concepts: [Value at Risk, normal distribution, risk management, time scaling]
+
+- id: FI-008
+  category: finance
+  difficulty: medium
+  title: Duration and Convexity
+  problem: >
+    A 5-year bond pays a 6% annual coupon and has a yield-to-maturity of 5%.
+    Face value is $100. Calculate the Macaulay duration.
+  hint: >
+    Duration = sum(t * PV(CF_t)) / Price. First calculate the bond price, then
+    weight each cash flow's present value by its time.
+  solution: >
+    Cash flows: $6 at t=1,2,3,4 and $106 at t=5. Price = 6/1.05 + 6/1.05^2 +
+    6/1.05^3 + 6/1.05^4 + 106/1.05^5 = 5.714 + 5.442 + 5.183 + 4.936 + 83.05
+    = 104.33. Duration = (1*5.714 + 2*5.442 + 3*5.183 + 4*4.936 + 5*83.05) /
+    104.33 = (5.714 + 10.884 + 15.549 + 19.744 + 415.25) / 104.33 = 467.14 /
+    104.33 = 4.478 years. Modified duration = 4.478/1.05 = 4.265 years.
+  concepts: [duration, bond pricing, interest rate sensitivity]
+
+- id: FI-009
+  category: finance
+  difficulty: easy
+  title: Sharpe Ratio Comparison
+  problem: >
+    Fund A has expected return 12% and volatility 20%. Fund B has expected
+    return 8% and volatility 10%. The risk-free rate is 3%. Which fund has a
+    better risk-adjusted return?
+  hint: >
+    Sharpe ratio = (E[R] - Rf) / sigma. Higher is better.
+  solution: >
+    Fund A: Sharpe = (0.12 - 0.03) / 0.20 = 0.45. Fund B: Sharpe = (0.08 -
+    0.03) / 0.10 = 0.50. Fund B has a higher Sharpe ratio (0.50 vs 0.45) and
+    thus better risk-adjusted performance. Despite Fund A's higher absolute
+    return, Fund B delivers more return per unit of risk.
+  concepts: [Sharpe ratio, risk-adjusted return, portfolio evaluation]
+
+- id: FI-010
+  category: finance
+  difficulty: medium
+  title: Forward Price Derivation
+  problem: >
+    A stock is currently trading at $50 and pays no dividends. The risk-free
+    rate is 4% per annum continuously compounded. What is the 6-month forward
+    price? If the forward is trading at $52, describe the arbitrage.
+  hint: >
+    Forward price = S * e^(rT). If the market forward differs, construct a
+    cash-and-carry or reverse cash-and-carry arbitrage.
+  solution: >
+    Fair forward = 50 * e^(0.04*0.5) = 50 * 1.0202 = $51.01. Market forward
+    = $52 > fair value. Arbitrage: borrow $50 at 4%, buy the stock, and enter
+    a short forward at $52. At expiry: deliver stock for $52, repay loan of
+    $51.01. Profit = $0.99 per share, risk-free. This is a cash-and-carry
+    arbitrage.
+  concepts: [forward pricing, cost of carry, arbitrage, no-arbitrage pricing]
+
+# =============================================================================
+# ALGORITHMS (AL) — Green Book Ch.7
+# =============================================================================
+
+- id: AL-001
+  category: algorithms
+  difficulty: easy
+  title: Swap Two Numbers Without Temp
+  problem: >
+    Swap two integer variables a and b without using a temporary variable.
+    Provide two different methods.
+  hint: >
+    Method 1: Use arithmetic (addition/subtraction). Method 2: Use XOR
+    bitwise operation.
+  solution: >
+    Method 1 (arithmetic): a = a + b; b = a - b; a = a - b. After: a has
+    original b, b has original a. Caveat: potential overflow. Method 2 (XOR):
+    a = a ^ b; b = a ^ b; a = a ^ b. XOR method: a^b^b = a (XOR is self-
+    inverse). No overflow risk. Both are O(1) time and space.
+  concepts: [bitwise operations, XOR, arithmetic tricks]
+
+- id: AL-002
+  category: algorithms
+  difficulty: medium
+  title: Fibonacci — Efficient Computation
+  problem: >
+    The naive recursive Fibonacci is O(2^n). Describe three progressively
+    better approaches and their time complexities.
+  hint: >
+    Think about memoization, iteration, and matrix exponentiation.
+  solution: >
+    1. Memoization (top-down DP): Store computed values. O(n) time, O(n) space.
+    2. Iterative (bottom-up DP): Just track last two values. O(n) time, O(1)
+    space. 3. Matrix exponentiation: [[1,1],[1,0]]^n gives F(n). Use fast
+    matrix power. O(log n) time, O(1) space. 4. Bonus — closed form: Binet's
+    formula F(n) = (phi^n - psi^n)/sqrt(5), but has floating-point precision
+    issues for large n.
+  concepts: [dynamic programming, matrix exponentiation, time complexity]
+
+- id: AL-003
+  category: algorithms
+  difficulty: medium
+  title: Maximum Subarray Sum (Kadane's)
+  problem: >
+    Given an array of integers (possibly negative), find the contiguous subarray
+    with the maximum sum. For example: [-2, 1, -3, 4, -1, 2, 1, -5, 4].
+    What is the algorithm and its complexity?
+  hint: >
+    Kadane's algorithm maintains a running sum and resets it when it goes
+    negative. Track the maximum seen so far.
+  solution: >
+    Kadane's algorithm: max_ending_here = max_so_far = arr[0]. For each
+    element from index 1: max_ending_here = max(arr[i], max_ending_here +
+    arr[i]). max_so_far = max(max_so_far, max_ending_here). For the example:
+    the maximum subarray is [4, -1, 2, 1] with sum 6. Time: O(n). Space: O(1).
+    This is optimal since you must examine every element at least once.
+  concepts: [dynamic programming, greedy, Kadane's algorithm]
+
+- id: AL-004
+  category: algorithms
+  difficulty: medium
+  title: Monte Carlo Estimation of Pi
+  problem: >
+    Describe how to estimate pi using Monte Carlo simulation. If you generate
+    N random points, what is the expected error as a function of N?
+  hint: >
+    Inscribe a circle of radius 1 in a 2x2 square. The ratio of areas is pi/4.
+    Generate uniform random points and count how many fall inside the circle.
+  solution: >
+    Generate N points (x, y) uniform on [0,1]x[0,1]. Count M points with
+    x^2 + y^2 <= 1 (inside quarter circle). Estimate pi = 4M/N. Why: Area
+    of quarter circle = pi/4, area of unit square = 1. By law of large numbers,
+    M/N -> pi/4. Error: the estimate has variance proportional to 1/N (since
+    each point is a Bernoulli trial). Standard error = O(1/sqrt(N)). To halve
+    the error, you need 4x the samples. With N = 1 million, expect about 3
+    correct decimal digits.
+  concepts: [Monte Carlo, random sampling, convergence rate, variance]
+
+- id: AL-005
+  category: algorithms
+  difficulty: hard
+  title: Binary Search — First Occurrence
+  problem: >
+    Given a sorted array with duplicates, find the index of the first
+    occurrence of a target value. Standard binary search might return any
+    occurrence. Modify it to return the leftmost one.
+  hint: >
+    When you find the target, don't return immediately. Instead, record the
+    position and continue searching left.
+  solution: >
+    Modified binary search: lo = 0, hi = n-1, result = -1. While lo <= hi:
+    mid = (lo + hi) // 2. If arr[mid] == target: result = mid; hi = mid - 1
+    (keep searching left). If arr[mid] < target: lo = mid + 1. Else: hi =
+    mid - 1. Return result. Time: O(log n) — same as standard binary search.
+    This works because even after finding a match, we narrow the search to
+    the left half to find an earlier occurrence.
+  concepts: [binary search, lower bound, invariant maintenance]
+
+- id: AL-006
+  category: algorithms
+  difficulty: easy
+  title: Fisher-Yates Random Permutation
+  problem: >
+    Generate a uniformly random permutation of an array of n elements. Each
+    of the n! permutations should be equally likely. What is the algorithm
+    and its complexity?
+  hint: >
+    Iterate from the last element to the first. At each step, swap the current
+    element with a randomly chosen element from the remaining positions
+    (including itself).
+  solution: >
+    Fisher-Yates shuffle: for i from n-1 down to 1: j = random integer in
+    [0, i]. Swap arr[i] and arr[j]. Time: O(n). Space: O(1) (in-place).
+    Proof of uniformity: the first element has n choices, the second has n-1,
+    etc., giving n! equally likely outcomes. Common mistake: choosing j from
+    [0, n-1] at every step gives a biased distribution (n^n possibilities
+    instead of n!).
+  concepts: [random permutation, Fisher-Yates, uniformity, common pitfalls]
+
+- id: AL-007
+  category: algorithms
+  difficulty: hard
+  title: Finite Difference for BSM PDE
+  problem: >
+    Describe how to solve the Black-Scholes PDE numerically using the explicit
+    finite difference method. What is the stability condition?
+  hint: >
+    Discretize S and t into a grid. Approximate derivatives using finite
+    differences. March backward in time from the terminal condition.
+  solution: >
+    Discretize: S_j = j*dS for j = 0..M, t_i = i*dt for i = 0..N. Terminal
+    condition: V(S_j, T) = max(S_j - K, 0). Approximate: V_t by forward
+    difference, V_S by central difference, V_SS by central second difference.
+    Explicit scheme: V_j^i = a_j*V_{j-1}^{i+1} + b_j*V_j^{i+1} + c_j*V_{j+1}^{i+1}
+    where coefficients depend on r, sigma, j, dt, dS. March backward from i=N
+    to i=0. Stability requires dt <= dS^2/(sigma^2*M^2) approximately (CFL
+    condition). Implicit and Crank-Nicolson schemes are unconditionally stable
+    alternatives.
+  concepts: [finite differences, PDE, Black-Scholes, numerical methods, stability]
+
+- id: AL-008
+  category: algorithms
+  difficulty: easy
+  title: Reservoir Sampling
+  problem: >
+    You have a stream of data of unknown length n. Design an algorithm to
+    randomly select one element such that each element has exactly 1/n
+    probability of being chosen, using O(1) space.
+  hint: >
+    Keep a running selection. When you see the k-th element, replace your
+    selection with it with probability 1/k.
+  solution: >
+    Algorithm: Set selected = first element. For each subsequent element k
+    (k = 2, 3, ...): with probability 1/k, replace selected with element k.
+    Proof: P(element k is final selection) = (1/k) * product of not being
+    replaced = (1/k) * (k/(k+1)) * ((k+1)/(k+2)) * ... * ((n-1)/n) = 1/n
+    (telescoping). Time: O(n). Space: O(1). Generalizes to selecting m items
+    (reservoir sampling).
+  concepts: [streaming algorithms, reservoir sampling, probability, telescoping]
+
+- id: AL-009
+  category: algorithms
+  difficulty: hard
+  title: Optimal Execution — TWAP vs VWAP
+  problem: >
+    You need to execute a large order of 100,000 shares over one trading day.
+    Describe TWAP and VWAP execution strategies. What are the tradeoffs between
+    market impact and timing risk?
+  hint: >
+    TWAP splits equally over time. VWAP splits proportionally to expected
+    volume. Think about what benchmarks each strategy targets.
+  solution: >
+    TWAP (Time-Weighted Average Price): Execute equal quantities at regular
+    intervals. Simple, but ignores volume patterns. Good benchmark when
+    trading is spread evenly. VWAP (Volume-Weighted Average Price): Execute
+    proportionally to historical volume profile (e.g., more at open/close
+    when volume is higher). Better matches natural liquidity. Tradeoffs:
+    Aggressive execution reduces timing risk (price moves away) but increases
+    market impact (moving the price against you). Passive execution reduces
+    impact but increases timing risk. Almgren-Chriss model formalizes this as
+    minimizing E[cost] + lambda*Var[cost] where lambda is risk aversion.
+  concepts: [execution algorithms, market microstructure, TWAP, VWAP, market impact]
+
+- id: AL-010
+  category: algorithms
+  difficulty: medium
+  title: Quick Select — k-th Smallest Element
+  problem: >
+    Find the k-th smallest element in an unsorted array of n elements.
+    Describe an algorithm that runs in expected O(n) time.
+  hint: >
+    Use the partition step from quicksort. After partitioning, the pivot is in
+    its final sorted position. Recurse on only one side.
+  solution: >
+    Quick Select: Choose a random pivot and partition the array. If the pivot
+    is at index k-1, return it. If k-1 < pivot index, recurse on left
+    partition. Otherwise, recurse on right. Expected time: T(n) = T(n/2) + O(n)
+    = O(n) (geometric series). Worst case: O(n^2) with bad pivots, but
+    randomization makes this extremely unlikely. Median-of-medians gives
+    guaranteed O(n) worst case but with larger constants. This is used in
+    practice for finding medians, percentiles, etc.
+  concepts: [selection algorithm, quickselect, randomized algorithms, expected time]

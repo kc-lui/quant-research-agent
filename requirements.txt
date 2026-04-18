@@ -1,0 +1,4 @@
+numpy>=1.24.0
+scipy>=1.10.0
+sympy>=1.12
+pyyaml>=6.0
